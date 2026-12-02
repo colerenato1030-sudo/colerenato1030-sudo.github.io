@@ -17,11 +17,22 @@
       $("[data-stage-title]", stage).textContent = btn.getAttribute("data-title");
       $("[data-stage-sub]", stage).textContent = btn.getAttribute("data-sub");
       var cap = $("[data-cap]"); if (cap) cap.textContent = "now playing — " + btn.getAttribute("data-title");
+      stage.style.backgroundImage = "";
+      if (near) showThumb(btn);
+      if (autoplay) start();
+    }
+    /* Drive thumbnails are slow: fetch one only once the player is close to the screen */
+    var near = !("IntersectionObserver" in window);
+    function showThumb(btn) {
       var img = new Image(); img.referrerPolicy = "no-referrer";
       img.onload = function () { if (current === btn) stage.style.backgroundImage = "url('" + img.src + "')"; };
-      stage.style.backgroundImage = "";
-      img.src = thumb(btn.getAttribute("data-drive"));
-      if (autoplay) start();
+      img.src = thumb(btn.getAttribute("data-drive"), 960);
+    }
+    if (!near) {
+      var io = new IntersectionObserver(function (es) {
+        if (es[0].isIntersecting) { near = true; io.disconnect(); if (current) showThumb(current); }
+      }, { rootMargin: "600px 0px" });
+      io.observe(stage);
     }
     function start() {
       if (!current) return;
@@ -52,8 +63,10 @@
   }
 
   /* ── Résumé buttons stay hidden until assets/resume.pdf exists ── */
-  all("[data-resume]").forEach(function (a) {
-    if (location.protocol === "file:") { a.hidden = true; return; }
-    fetch(a.getAttribute("href"), { method: "HEAD" }).then(function (r) { if (!r.ok) a.hidden = true; }, function () { a.hidden = true; });
-  });
+  var cvs = all("[data-resume]");
+  function hideCv() { cvs.forEach(function (a) { a.hidden = true; }); }
+  if (cvs.length) {
+    if (location.protocol === "file:") hideCv();
+    else fetch(cvs[0].getAttribute("href"), { method: "HEAD" }).then(function (r) { if (!r.ok) hideCv(); }, hideCv);
+  }
 })();
