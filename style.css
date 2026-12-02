@@ -538,3 +538,14 @@ html, body { overflow-x: clip; }
   .af__ribbon { margin: 30px -18px; padding: 12px 16px; font-size: 15px; gap: 6px 10px; justify-content: center; flex-wrap: wrap; white-space: normal; }
   .proj__result { width: 190px; } .proj__result b { font-size: 27px; }
 }
+
+/* Hero name on one line, with breathing room before the headline */
+.hero__name { font-size: 42px; white-space: nowrap; letter-spacing: -.01em; }
+.hero h1 { margin-top: 34px; }
+/* Lightbox: "body > *" made it scroll with the page — pin it to the screen */
+.lightbox { position: fixed; inset: 0; margin: auto; z-index: 1000; }
+@media (max-width: 720px) {
+  .hero__name { font-size: 27px; }
+  .hero__hello { gap: 14px; }
+  .hero h1 { margin-top: 28px; }
+}
