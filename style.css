@@ -715,3 +715,9 @@ html, body { overflow-x: clip; }
 @media (max-width: 720px) { .cards { gap: 18px; } .card, .card:nth-child(n) { padding: 24px 22px; gap: 16px; } .card .ico { width: 50px; height: 50px; } .card h3 { font-size: 24px; } }
 #services .mat { padding-bottom: 60px; } @media (max-width: 720px) { #services .mat { padding-bottom: 40px; } }
 @media (max-width: 720px) { .card .num { display: none; } .card h3 { padding-right: 0; font-size: 21px; } }
+
+/* About folder: drawn in CSS (sharp at any size) instead of the stretched photo */
+.af__folderbg { inset: 40px -10px -10px; border: 0; border-image: none; border-radius: 8px 20px 20px 20px; background: linear-gradient(180deg, #eedcae, #e6cf98);
+  box-shadow: inset 0 0 0 1px rgba(120,90,30,.14), inset 0 -60px 80px -60px rgba(120,90,30,.2), 0 34px 50px -30px rgba(80,60,20,.45); filter: none; }
+.af__folderbg::before { content: ""; position: absolute; left: 0; top: -36px; width: 360px; height: 40px; border-radius: 18px 18px 0 0; background: #eedcae; box-shadow: inset 0 1px 0 rgba(120,90,30,.14), inset 1px 0 0 rgba(120,90,30,.14), inset -1px 0 0 rgba(120,90,30,.14); }
+@media (max-width: 720px) { .af__folderbg { inset: 40px -6px 0; border-width: 0; } .af__folderbg::before { width: 170px; top: -26px; height: 30px; } }
