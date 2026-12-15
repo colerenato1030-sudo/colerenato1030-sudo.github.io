@@ -54,8 +54,10 @@
   }, { rootMargin: "0px 0px -8% 0px", threshold: 0.12 });
   items.concat(all(".dk, .swipe, .stk")).forEach(function (el) { io.observe(el); });
 
-  /* 5 · Ribbons scroll slowly; paused when off-screen */
-  all(".ribbon, .af__ribbon").forEach(function (rib) {
+  /* 5 · Ribbons scroll slowly (only where the words overflow); paused when off-screen */
+  function ribbons() { all(".ribbon, .af__ribbon").forEach(function (rib) {
+    /* only scroll when the words don't fit; otherwise keep the ribbon still and centred */
+    if (rib.scrollWidth <= rib.clientWidth + 1) return;
     var kids = Array.prototype.slice.call(rib.childNodes).filter(function (n) { return n.nodeType === 1; });
     if (!kids.length) return;
     var track = document.createElement("div"); track.className = "rb__track";
@@ -69,5 +71,6 @@
     while (group.scrollWidth < rib.clientWidth && guard++ < 6) base.forEach(function (k) { var c = k.cloneNode(true); c.setAttribute("aria-hidden", "true"); group.appendChild(c); });
     var copy = group.cloneNode(true); copy.setAttribute("aria-hidden", "true"); track.appendChild(copy);
     new IntersectionObserver(function (es) { track.style.animationPlayState = es[0].isIntersecting ? "running" : "paused"; }).observe(rib);
-  });
+  }); }
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(ribbons); else ribbons();
 })();

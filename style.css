@@ -661,3 +661,15 @@ html, body { overflow-x: clip; }
   .hero__ribbon .rb__group, .af__ribbon .rb__group { gap: 14px; }
   .rb__track { animation-duration: 28s; }
 }
+
+/* Contact icons: drawn SVGs so every device shows them */
+.af__contact li i { flex: none; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: #fff; color: var(--blue); opacity: 1; box-shadow: 0 2px 4px rgba(0,0,0,.12); }
+.af__contact li i svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+/* Career list: date tag sits on the title line; tight title→detail spacing */
+.af__edu { gap: 16px; }
+.af__edu li { grid-template-columns: 64px 1fr; gap: 16px; align-items: start; }
+.af__edu li span { box-sizing: border-box; height: 24px; padding: 0 6px; font-size: 13px; line-height: 22px; background: #fff; }
+.af__edu li b { font-size: 17px; line-height: 24px; }
+.af__edu li small { display: block; margin-top: 1px; font-size: 13.5px; line-height: 1.35; }
+@media (max-width: 720px) { .letter .to { padding-right: 0; } }
