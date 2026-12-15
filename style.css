@@ -593,3 +593,35 @@ html, body { overflow-x: clip; }
 
 /* Screenshots fill their frame before they load, so scroll-loading never shifts the layout */
 .polaroid img { width: 100%; }
+
+/* ── social & ads: calm, aligned grids ── */
+.adset + .adset { margin-top: 90px; }
+.adset__head { display: grid; grid-template-columns: 280px 1fr; gap: 40px; align-items: center; padding: 30px 36px; margin-bottom: 30px; }
+.adset__head .kind { display: inline-block; padding: 4px 10px; background: var(--pink); font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+.adset__head .kind--sky { background: var(--sky); }
+.adset__head h3 { margin-top: 10px; font-size: 34px; line-height: 1; color: var(--blue); }
+.adset__head .desc { max-width: 60ch; color: var(--ink2); font-size: 16px; }
+.adset__grid { display: grid; gap: 24px; }
+.adset__grid--45 { grid-template-columns: repeat(3, 1fr); }
+.adset__grid--11 { grid-template-columns: repeat(5, 1fr); gap: 20px; }
+.adset figure { min-width: 0; }
+.adset figure img { width: 100%; background: #fff; cursor: zoom-in; box-shadow: 0 1px 2px rgba(0,0,0,.08), 0 16px 28px -20px rgba(0,0,0,.45); transition: transform .2s; }
+.adset figure img:hover { transform: translateY(-3px); }
+.adset__grid--45 img { aspect-ratio: 4 / 5; object-fit: cover; }
+.adset__grid--11 img { aspect-ratio: 1; object-fit: cover; }
+.adset figcaption { margin-top: 10px; font-size: 13px; font-weight: 600; color: var(--ink2); }
+@media (max-width: 1100px) {
+  .adset__head { grid-template-columns: 1fr; gap: 12px; }
+  .adset__grid--11 { grid-template-columns: repeat(3, 1fr); }
+}
+@media (max-width: 720px) {
+  .adset + .adset { margin-top: 60px; }
+  .adset__head { padding: 22px 20px; margin-bottom: 20px; }
+  .adset__head h3 { font-size: 28px; }
+  .adset__head .desc { font-size: 15px; }
+  .adset__grid, .adset__grid--11 { grid-template-columns: 1fr 1fr; gap: 14px; }
+  .adset__grid--11 figure:last-child { grid-column: 1 / -1; width: calc(50% - 7px); justify-self: center; }
+  .adset figcaption { margin-top: 6px; font-size: 12px; }
+}
+@media (min-width: 721px) { #social .sec__head .label { white-space: nowrap; } }
+@media (max-width: 720px) { #social .sec__head .label { font-size: 40px; } }
