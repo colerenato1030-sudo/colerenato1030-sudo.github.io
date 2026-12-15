@@ -752,3 +752,10 @@ html, body { overflow-x: clip; }
 }
 @media (max-width: 1100px) { .af__paper .af__clients { width: 100%; } }
 @media (max-width: 720px) { .af__paper .af__job b { font-size: 17px; } }
+/* phone: sticky goes opposite the polaroid; small tapes only on the top corners */
+@media (max-width: 720px) {
+  .proj--flip .proj__result { left: auto; right: 0; }
+  .browser .tape { width: 54px; }
+  .browser .t1 { left: -16px; top: -14px; bottom: auto; transform: rotate(-38deg); }
+  .browser .t2 { right: -16px; top: -14px; bottom: auto; transform: rotate(38deg); }
+}
