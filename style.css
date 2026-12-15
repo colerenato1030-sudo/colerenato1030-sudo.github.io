@@ -673,3 +673,15 @@ html, body { overflow-x: clip; }
 .af__edu li b { font-size: 17px; line-height: 24px; }
 .af__edu li small { display: block; margin-top: 1px; font-size: 13.5px; line-height: 1.35; }
 @media (max-width: 720px) { .letter .to { padding-right: 0; } }
+
+/* Skills: tidy two-column chips, one shape, no tilt */
+.af .af__skills, .af__skills { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; align-items: stretch; }
+.af__skills span, .af__skills span:nth-child(n) { display: flex; align-items: center; gap: 10px; padding: 11px 14px; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+  background: #fff; color: var(--ink); font-size: 15px; font-weight: 700; line-height: 1.2; transform: none; clip-path: none; box-shadow: 0 6px 12px -10px rgba(0,0,0,.4); }
+.af__skills span::before { content: ""; flex: none; width: 10px; height: 10px; border-radius: 50%; background: var(--blue); }
+.af__skills span:nth-child(2)::before { background: #e2312b; } .af__skills span:nth-child(3)::before { background: #2bbf6a; }
+.af__skills span:nth-child(4)::before { background: var(--orange); } .af__skills span:nth-child(5)::before { background: #f2b705; } .af__skills span:nth-child(6)::before { background: #a259ff; }
+@media (max-width: 380px) { .af .af__skills, .af__skills { grid-template-columns: 1fr; } }
+.af .af__skills, .af__skills { display: flex; flex-wrap: wrap; gap: 10px; }
+.af__skills span, .af__skills span:nth-child(n) { padding: 9px 14px; font-size: 14.5px; white-space: nowrap; border-radius: 999px; }
+@media (max-width: 380px) { .af .af__skills, .af__skills { display: flex; } }
