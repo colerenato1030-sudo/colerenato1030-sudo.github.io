@@ -625,3 +625,39 @@ html, body { overflow-x: clip; }
 }
 @media (min-width: 721px) { #social .sec__head .label { white-space: nowrap; } }
 @media (max-width: 720px) { #social .sec__head .label { font-size: 40px; } }
+
+/* ═══════════ Motion (motion.js adds .anim; skipped for reduced motion) ═══════════ */
+@media (prefers-reduced-motion: no-preference) {
+  /* 1 · papers land on the desk */
+  .anim .rv { opacity: 0; translate: 0 28px; rotate: -2.5deg;
+    transition: opacity .5s ease, translate .8s cubic-bezier(.2,.9,.25,1.12), rotate .8s cubic-bezier(.2,.9,.25,1.12), scale .3s ease; }
+  .anim .rv.in { opacity: 1; translate: 0 0; rotate: 0deg; }
+  /* 2 · doodles draw / pop */
+  .anim .dk-draw { stroke-dasharray: 100; stroke-dashoffset: 100; transition: stroke-dashoffset 1.3s cubic-bezier(.6,.05,.25,1) .15s; }
+  .anim .dk-draw.in { stroke-dashoffset: 0; }
+  .anim .dk-pop { opacity: 0; scale: .6; transition: opacity .5s ease .2s, scale .6s cubic-bezier(.2,.9,.3,1.4) .2s; }
+  .anim .dk-pop.in { opacity: .9; scale: 1; } .anim .dk-pop.dk-coffee.in, .anim .dk-pop.dk-pencil.in { opacity: 1; }
+  /* 3 · highlighter swipe */
+  .anim .swipe { background-color: transparent !important; background-image: linear-gradient(var(--sw), var(--sw)); background-repeat: no-repeat; background-size: 0% 100%;
+    transition: background-size .7s cubic-bezier(.6,.1,.2,1) .3s; }
+  .anim .swipe.in { background-size: 100% 100%; }
+  .anim .hl.swipe, .anim .af__hl.swipe { --sw: #d7f45b; }
+  .anim .proj__note .kind.swipe, .anim .adset__head .kind--sky.swipe { --sw: var(--sky); }
+  .anim .adset__head .kind.swipe:not(.kind--sky) { --sw: var(--pink); }
+  /* 4 · hover lift */
+  .anim .rv.in:is(.polaroid, .card, .hero__shot, .browser, .sticky, .adset__head):hover { translate: 0 -6px; scale: 1.02; transition: translate .25s ease, scale .25s ease; }
+  /* 5 · moving ribbons */
+  .rb { justify-content: flex-start !important; flex-wrap: nowrap !important; white-space: nowrap !important; overflow: hidden; gap: 0 !important; }
+  .rb__track { display: flex; flex: none; animation: rb 38s linear infinite; }
+  .rb__group { display: flex; flex: none; align-items: center; gap: inherit; }
+  .hero__ribbon .rb__group { gap: 34px; } .af__ribbon .rb__group { gap: 20px; }
+  @keyframes rb { to { transform: translateX(-50%); } }
+  /* 6 · name sticker slaps on */
+  .anim .stk { opacity: 0; }
+  .anim .stk.in { animation: slap .7s cubic-bezier(.2,.9,.3,1.2) .35s both; }
+  @keyframes slap { 0% { opacity: 0; scale: 1.9; rotate: -16deg; } 55% { opacity: 1; scale: .9; rotate: 3deg; } 78% { scale: 1.05; rotate: -1deg; } 100% { opacity: 1; scale: 1; rotate: 0deg; } }
+}
+@media (prefers-reduced-motion: no-preference) and (max-width: 720px) {
+  .hero__ribbon .rb__group, .af__ribbon .rb__group { gap: 14px; }
+  .rb__track { animation-duration: 28s; }
+}
