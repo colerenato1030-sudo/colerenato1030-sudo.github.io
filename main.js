@@ -49,6 +49,22 @@
     if (items.length) select(items[0], false);
   }
 
+  /* ── Silent looping clip: loads and plays only while it is on screen. It waits for a
+        tap when the visitor asks for less motion or is saving data ── */
+  all("video[data-loop]").forEach(function (v) {
+    var b = v.parentNode.querySelector("[data-pause]");
+    var calm = (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) || (navigator.connection && navigator.connection.saveData);
+    var stopped = !!calm || !("IntersectionObserver" in window);
+    function label() { b.textContent = v.paused ? "Play" : "Pause"; }
+    function go() { var p = v.play(); if (p && p.catch) p.catch(label); }
+    b.hidden = false; label();
+    v.addEventListener("play", label); v.addEventListener("pause", label);
+    b.addEventListener("click", function () { stopped = !v.paused; if (stopped) v.pause(); else go(); });
+    if ("IntersectionObserver" in window) new IntersectionObserver(function (es) {
+      if (es[es.length - 1].isIntersecting) { if (!stopped) go(); } else v.pause();
+    }, { threshold: .35 }).observe(v);
+  });
+
   /* ── Click a screenshot to see it large ── */
   var box = $("[data-lightbox]");
   if (box && box.showModal) {

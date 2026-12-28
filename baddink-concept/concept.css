@@ -1,0 +1,6 @@
+/* Slim bar that marks this page as a concept, above the design itself */
+.concept { position: fixed; z-index: 30; inset: 0 0 auto; display: flex; justify-content: center; align-items: center; gap: 18px; height: 36px; margin: 0; background: #0b0a0b; color: #fff; font: 500 14px/1 Barlow, system-ui, sans-serif; }
+.concept b { font-weight: 500; }
+.concept a { display: flex; align-items: center; height: 36px; color: #d9f24b; text-underline-offset: 3px; }
+body > header { top: 36px; }
+@media (max-width: 760px) { .concept { gap: 14px; font-size: 13px; } }

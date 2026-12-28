@@ -775,3 +775,22 @@ html, body { overflow-x: clip; }
 @media (max-width: 1100px) { .hero__say { font-size: clamp(36px, 10.2vw, 60px); } }
 @media (max-width: 720px) { .af .af__soft { gap: 4px; } .af .af__soft li { font-size: 10.5px; } }
 @media (min-width: 1101px) and (max-width: 1240px) { .af .af__soft { gap: 4px; } .af .af__soft li { font-size: 10.5px; } }
+
+/* WORK 4: BAD·DINK 3D concept, on a pink court with painted lines */
+.proj--court { padding: 150px 70px 90px; scroll-margin-top: 20px; }
+.proj--court .surface { overflow: hidden; background: #dd6b8f; transform: rotate(.5deg); box-shadow: 0 34px 50px -30px rgba(110,30,60,.55); }
+.proj--court .surface::before { content: ""; position: absolute; inset: 24px; border: 6px solid rgba(255,255,255,.55); }
+.proj--court .surface::after { content: ""; position: absolute; top: 24px; bottom: 24px; left: 34%; width: 32%; border: solid rgba(255,255,255,.55); border-width: 0 6px; background: rgba(255,255,255,.1); }
+.proj--court .proj__tab { top: 62px; }
+.proj--court .proj__tab .name { background: #17131a; color: #d9f24b; }
+.proj--court .proj__result { width: auto; padding: 18px 26px 20px; background: #d9f24b; }
+.proj--court .proj__result b { font-size: 38px; color: #17131a; }
+.proj--court video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: #dd6b8f; }
+.proj--court .polaroid img { aspect-ratio: 1.6; }
+.proj__try { margin-top: 24px; }
+.proj--court .browser__bar { align-items: center; height: 40px; }
+.vpause { position: absolute; z-index: 1; right: 16px; top: 15px; padding: 9px 14px; border: 0; border-radius: 999px; background: rgba(15,12,16,.78); color: #fff; font: 600 13px/1 "Archivo"; cursor: pointer; }
+.vpause:focus-visible { outline: 3px solid #d9f24b; outline-offset: 2px; }
+@media (max-width: 720px) { .proj--court { padding: 110px 18px 40px; } .proj--court .surface::before { inset: 10px; border-width: 4px; } .proj--court .surface::after { top: 10px; bottom: 10px; border-width: 0 4px; } .proj--court .proj__result b { font-size: 26px; } }
+@media (max-width: 720px) { .proj--court .proj__tab .name { font-size: 25px; padding: 8px 14px 11px; white-space: nowrap; } .proj--court .browser .t2 { display: none; } }
+@media (min-width: 1101px) { .proj--book.proj--flip .proj__grid { grid-template-columns: 1fr 1.5fr; } }
