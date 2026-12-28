@@ -1,4 +1,4 @@
-/* Renato Cole portfolio — light motion: scroll reveals, doodles that draw, highlighter swipes,
+/* Renato Cole portfolio: light motion: scroll reveals, doodles that draw, highlighter swipes,
    moving ribbons and the name sticker. Only opacity/transform animate; every piece runs once
    (ribbons pause off-screen) and nothing runs for people who ask for reduced motion. */
 (function () {

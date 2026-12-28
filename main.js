@@ -1,4 +1,4 @@
-/* Renato Cole portfolio — video player, screenshot zoom, résumé button. */
+/* Renato Cole portfolio: video player, screenshot zoom, résumé button. */
 (function () {
   "use strict";
   var $ = function (s, r) { return (r || document).querySelector(s); };
@@ -16,7 +16,7 @@
       play.hidden = false;
       $("[data-stage-title]", stage).textContent = btn.getAttribute("data-title");
       $("[data-stage-sub]", stage).textContent = btn.getAttribute("data-sub");
-      var cap = $("[data-cap]"); if (cap) cap.textContent = "now playing — " + btn.getAttribute("data-title");
+      var cap = $("[data-cap]"); if (cap) cap.textContent = "now playing: " + btn.getAttribute("data-title");
       stage.style.backgroundImage = "";
       if (near) showThumb(btn);
       if (autoplay) start();
