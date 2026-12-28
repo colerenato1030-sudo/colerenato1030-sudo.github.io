@@ -759,3 +759,7 @@ html, body { overflow-x: clip; }
   .browser .t1 { left: -16px; top: -14px; bottom: auto; transform: rotate(-38deg); }
   .browser .t2 { right: -16px; top: -14px; bottom: auto; transform: rotate(38deg); }
 }
+
+/* Dollar conversion under the peso amount (₱64.1 to ₱64.6 per $1, 28 Dec 2026) */
+.usd { display: block; margin: 6px 0 5px; font: 700 18px/1.15 "Archivo"; font-stretch: 112%; color: var(--ink); white-space: nowrap; }
+@media (max-width: 720px) { .usd { margin: 4px 0 3px; font-size: 15px; } }
